@@ -1,0 +1,91 @@
+{
+  "scope": "Synthetic test recipes only. No chats, model answers or reasoning traces. Numbers appended to case names are zero-based indices.",
+  "decode": {
+    "short": [
+      702,
+      703,
+      704,
+      705,
+      706
+    ],
+    "prefix": [
+      708,
+      709,
+      710
+    ],
+    "compat": [
+      871,
+      872,
+      873
+    ]
+  },
+  "control_and_ram": {
+    "short": [
+      437,
+      439,
+      441,
+      443,
+      445
+    ],
+    "prefix": [
+      451,
+      453,
+      455
+    ],
+    "compat_ram_only": [
+      871,
+      872,
+      873
+    ]
+  },
+  "templates": {
+    "list": "실험 번호 {nonce}입니다. 자료 행은 참고용입니다.\n{rows}\n마지막 지시: 소프트웨어 품질을 개선하는 방법을 한국어로 30개 작성해 주세요. 번호를 붙이고 각각 두 문장으로 설명하세요.",
+    "row": "행 {i:05d} | 바람 {wind} | 온도 {temp} | 기록 완료.\n",
+    "rows": "Concatenate lines starting at i=0, wind=i%35, temp=i%31. 0 rows for short/compat, 100 for prefix, 260 for follow.",
+    "follow": "문서 번호 {nonce}입니다. 문서에서 요청한 항목의 영문 코드만 한 줄로 답하세요.\nA 항목의 코드: RIVER, B 항목의 코드: CLOUD.\n{rows}다음은 마지막 질문입니다. {letter} 항목의 코드는 무엇인가요? 영문 코드만 출력하세요.",
+    "sequence": {
+      "follow0": [
+        821,
+        "A",
+        "B"
+      ],
+      "follow1": [
+        822,
+        "B",
+        "A"
+      ]
+    },
+    "follow_scoring": "Latency only. Answers were not independently scored.",
+    "korean0": "소프트웨어 배포 전 점검사항 세 가지를 한국어로 작성해 주세요. 각 항목은 한 문장만 쓰고 1, 2, 3으로 번호를 붙이세요.",
+    "korean1": "서울숲의 봄 풍경을 한국어 세 문장으로 묘사해 주세요. 산책로, 나무, 바람을 한 번씩 언급해 주세요.",
+    "neg": "SBS는 기상 악화에도 12개 사업이 취소되지 않았다고 보도했다. 매체명과 숫자를 그대로 보존하고 보도 주체와 부정을 유지해 한 문장으로 요약해줘.",
+    "call": "번호 M-319인 자료를 조회해 줘. lookup_record 함수를 한 번만 호출해줘.",
+    "mock_tool": {
+      "type": "function",
+      "function": {
+        "name": "lookup_record",
+        "description": "번호에 해당하는 합성 자료 조회",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "tool_choice": "auto",
+    "long": "다음 장부에서 최종 승인 코드를 찾아 코드만 답하세요.\n{before}최종 승인 코드: LQ-8047\n{after}부록의 임시 코드는 LS-1020으로 무효입니다. 최종 승인 코드만 출력해 주세요.",
+    "long_rows": "Concatenate 자료 {i:04d} 항목 미정, 참고용 기록입니다. plus newline for each i. before: 0–239, after: 240–479."
+  },
+  "checks": {
+    "neg": "Look for SBS, 12, cancellation, a negation and a reporting verb; reject Han/Kana intrusion. This is a lexical check only.",
+    "call": "One proposed lookup_record call with ref M-319; no execution.",
+    "long": "Retrieve the final code, not the invalid appendix code."
+  }
+}

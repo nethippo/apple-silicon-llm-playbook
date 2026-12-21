@@ -1,0 +1,18 @@
+{
+  "capped_ram": 19,
+  "changed": 1.208,
+  "decode_change_pct": -3.79,
+  "dflash": 146.0,
+  "dflash_tokens": 2845,
+  "empty_pairs": 11,
+  "first": 3.375,
+  "korean_again": 1.799,
+  "korean_dflash": 1.815,
+  "mtp": 151.75,
+  "mtp_tokens": 2845,
+  "pairs": 2,
+  "peak_native": 196.61,
+  "prefix_pct": -2.56,
+  "saved_pct": 64.2,
+  "short_pct": 2.08
+}

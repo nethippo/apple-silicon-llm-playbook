@@ -1,0 +1,6 @@
+# Example for a second, separately verified OpenAI-compatible server.
+model:
+  provider: custom
+  base_url: http://127.0.0.1:1235/v1
+  default: "REPLACE_WITH_SECOND_CHAT_ID"
+  api_key: "${LAB_SECOND_API_KEY}"

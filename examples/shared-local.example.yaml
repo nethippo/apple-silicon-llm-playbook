@@ -1,0 +1,6 @@
+# Merge the model block only. Replace the ID from lms ps. Keep secrets outside Git.
+model:
+  provider: lmstudio
+  base_url: http://127.0.0.1:1234/v1
+  default: "REPLACE_WITH_LOADED_CHAT_ID"
+  api_key: "${LM_API_KEY}"

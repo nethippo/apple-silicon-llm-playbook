@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 296" width="860" height="296" role="img">
+<title>가속 방식별 생성 속도</title>
+<rect width="860" height="296" rx="16" fill="#eff5fa"/>
+<g fill="#102c48" font-family="system-ui, sans-serif" font-weight="600">
+<text x="32" y="48" font-size="30">가속 방식별 생성 속도</text>
+<text x="32" y="84" font-size="20">공통 16쌍 · 엔진 중앙값 · 캐시 조건 다름</text>
+<text x="32" y="137" font-size="22">MTP</text>
+<rect x="176" y="109" width="480" height="38" rx="6" fill="#dbe5ee"/>
+<rect x="176" y="109" width="404.7" height="38" rx="6" fill="#225597"/>
+<text x="832" y="137" text-anchor="end" font-size="23">151.75 tok/s</text>
+<text x="32" y="195" font-size="22">DFlash2</text>
+<rect x="176" y="167" width="480" height="38" rx="6" fill="#dbe5ee"/>
+<rect x="176" y="167" width="389.3" height="38" rx="6" fill="#006f66"/>
+<text x="832" y="195" text-anchor="end" font-size="23">146.00 tok/s</text>
+<text x="32" y="259" font-size="20">11쌍은 본문 없이 상한 종료</text></g></svg>
