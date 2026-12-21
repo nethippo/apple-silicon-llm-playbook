@@ -2,11 +2,11 @@
 
 # 02 · Install and Configure Hermes Agent
 
-Got a short answer from LM Studio? Now let’s **ask the same model through Hermes**. You don’t need a bot or a second model yet. Start with a working [direct request](01-install-stack.md). It gives you a useful comparison if something goes wrong.
+After a successful [direct request](01-install-stack.md), send the same request through Hermes. This comparison helps separate model issues from integration problems. No bot or second model is required.
 
 ## 1. Check the installation in a new terminal
 
-Choose the Mac app or the CLI in the [official installation guide](https://hermesagent.com/docs/getting-started/installation).[1] If you prefer a terminal, look for **Without Hermes Desktop**. Review the installer and its source before running it. Already have Hermes? Skip the reinstall and try these checks.
+Choose the Mac app or the CLI in the [official installation guide](https://hermesagent.com/docs/getting-started/installation).[1] If you prefer a terminal, look for **Without Hermes Desktop**. Review the installer and its source before running it. If Hermes is installed, skip the reinstall and run these checks.
 
 ```sh
 hermes --version
@@ -31,7 +31,7 @@ hermes -p labchat model
 - In the picker, choose **LM Studio**. A typical server base URL is `http://127.0.0.1:1234/v1`. Don’t append the chat path. Select the **loaded ID** you verified in the previous chapter.
 - If authentication is on, use the profile’s secure prompt or set `LM_API_KEY` in the `.env` beside its configuration. Keep a reference rather than the value in `config.yaml`.[3] Keep keys out of chat and Git.
 
-## 3. Ask the same question again
+## 3. Verify the connection with the same request
 
 ```sh
 hermes -p labchat chat --oneshot -q 'Reply with the single word READY.'
@@ -41,7 +41,7 @@ Seeing `READY` is a good start. That word alone can’t tell you which model ans
 
 ## Optional: take the conversation to Telegram
 
-Happy with the CLI? You can stop here. For Telegram, create a dedicated bot and use the wizard to set its token and allowed users.[4] Messages leave your device, so try an innocuous sentence first.
+Skip this step for CLI-only use. For Telegram, create a dedicated bot and use the wizard to set its token and allowed users.[4] Messages leave your device, so try an innocuous sentence first.
 
 ```sh
 hermes -p labchat gateway setup

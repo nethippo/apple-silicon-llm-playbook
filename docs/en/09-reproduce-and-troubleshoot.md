@@ -2,7 +2,7 @@
 
 # 09 · Reproduce Results and Troubleshoot
 
-**Want to check the numbers before installing a model?** Try these commands from the repository root with Python 3.9 or later. They use only the standard library, so you won’t need a network connection or API key.
+**Recompute the published results without a model.** Run these commands from the repository root with Python 3.9 or later. Only the standard library is required. The checks need no network connection or API key.
 
 ```sh
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
@@ -10,9 +10,9 @@ python3 -B scripts/reproduce.py --check
 python3 -B scripts/check_docs.py --check
 ```
 
-The first command checks whether the tools catch bad data and documents. The second rebuilds the [summary](../../data/summary.json) and both sets of charts in memory from 71 [CSV](../../data/runs.csv) rows. The last checks paired guides, links, commands and key figures. If something fails, look at which files changed before changing any numbers.
+The first command tests the checks against invalid data and documents. The second recomputes the [summary](../../data/summary.json) and bilingual charts from 71 [CSV rows](../../data/runs.csv) and the [separate editing data](../../data/editing.json). The last checks paired documents, links, commands and key figures. Inspect the changed files before adjusting any numbers.
 
-## Where are you getting stuck?
+## Troubleshooting by symptom
 
 | Symptom | Check first | Safe next step |
 |---|---|---|
@@ -23,9 +23,9 @@ The first command checks whether the tools catch bad data and documents. The sec
 | High rate, no text | Output cap, reasoning and visible content | Retest on a task that can finish |
 | Korean reply withheld | Ordinary editing versus translation, extra call latency | Verify original delivery for ordinary replies and track translation failures separately |
 
-## Want to try it on your own Mac?
+## Rerunning the experiment on another Mac
 
-These commands check existing numbers. They don’t send new requests to a model. For a fresh run, follow the [measurement steps](04-measure-baseline.md) and [case recipes](../../data/cases.json). Save your results separately. If your model, runtime, cache state, temperature, cap or rules for counting failures differ, label it as a different experiment. Stop testing and restore your settings if the worker stalls, swap climbs sharply or someone else needs the machine.
+These commands check existing numbers. They don’t send new requests to a model. For a fresh run, follow the [measurement steps](04-measure-baseline.md) and [case recipes](../../data/cases.json). Save your results separately. If your prompt wording, model, runtime, cache state, temperature, cap or rules for counting failures differ, label it as a different experiment. Stop testing and restore your settings if the worker stalls, swap climbs sharply or someone else needs the machine.
 
 ---
 

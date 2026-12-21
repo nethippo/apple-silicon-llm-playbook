@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="472" viewBox="0 0 1000 472" role="img" aria-labelledby="title desc">
+<title id="title">한국어 응답의 세 시점</title><desc id="desc">첫 토큰 / 첫 본문 / 응답 완료 · 0.1360 s, 0.9534 s, 1.9065 s; 0.0635 s, 0.8808 s, 1.7994 s</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="1" y="1" width="998" height="470" rx="22" stroke="#c9d8e2" stroke-width="2" fill="#f9fbfd"/>
+<rect x="36.00" y="31.00" width="46.00" height="34.00" rx="7" fill="#00746c"/>
+<text x="59" y="55" fill="#fff" font-size="19" font-weight="750" text-anchor="middle">02</text>
+<text x="98" y="57" fill="#102c45" font-size="32" font-weight="740" text-anchor="start">한국어 응답의 세 시점</text>
+<text x="38" y="101" fill="#415c72" font-size="21" font-weight="520" text-anchor="start">로컬 API  ·  한국어 문항 2쌍  ·  요청 시작부터 각 시점까지의 중앙값</text>
+<rect x="38.00" y="124.00" width="924.00" height="2.00" rx="0" fill="#e6eef3"/>
+<text x="235" y="174" fill="#2b55a2" font-size="23" font-weight="700" text-anchor="start">최초 요청</text>
+<text x="38" y="225" fill="#102c45" font-size="23" font-weight="620" text-anchor="start">첫 토큰</text>
+<rect x="235.00" y="205.00" width="213.00" height="24.00" rx="5" fill="#e6eef3"/>
+<rect x="235.00" y="205.00" width="14.48" height="24.00" rx="5" fill="#2b55a2"/>
+<text x="581" y="226" fill="#2b55a2" font-size="23" font-weight="680" text-anchor="end">0.1360 s</text>
+<text x="38" y="295" fill="#102c45" font-size="23" font-weight="620" text-anchor="start">첫 본문</text>
+<rect x="235.00" y="275.00" width="213.00" height="24.00" rx="5" fill="#e6eef3"/>
+<rect x="235.00" y="275.00" width="101.53" height="24.00" rx="5" fill="#2b55a2"/>
+<text x="581" y="296" fill="#2b55a2" font-size="23" font-weight="680" text-anchor="end">0.9534 s</text>
+<text x="38" y="365" fill="#102c45" font-size="23" font-weight="620" text-anchor="start">응답 완료</text>
+<rect x="235.00" y="345.00" width="213.00" height="24.00" rx="5" fill="#e6eef3"/>
+<rect x="235.00" y="345.00" width="203.04" height="24.00" rx="5" fill="#2b55a2"/>
+<text x="581" y="366" fill="#2b55a2" font-size="23" font-weight="680" text-anchor="end">1.9065 s</text>
+<text x="615" y="174" fill="#00746c" font-size="23" font-weight="700" text-anchor="start">동일 요청 반복</text>
+<rect x="615.00" y="205.00" width="213.00" height="24.00" rx="5" fill="#e6eef3"/>
+<rect x="615.00" y="205.00" width="6.77" height="24.00" rx="5" fill="#00746c"/>
+<text x="961" y="226" fill="#00746c" font-size="23" font-weight="680" text-anchor="end">0.0635 s</text>
+<rect x="615.00" y="275.00" width="213.00" height="24.00" rx="5" fill="#e6eef3"/>
+<rect x="615.00" y="275.00" width="93.81" height="24.00" rx="5" fill="#00746c"/>
+<text x="961" y="296" fill="#00746c" font-size="23" font-weight="680" text-anchor="end">0.8808 s</text>
+<rect x="615.00" y="345.00" width="213.00" height="24.00" rx="5" fill="#e6eef3"/>
+<rect x="615.00" y="345.00" width="191.64" height="24.00" rx="5" fill="#00746c"/>
+<text x="961" y="366" fill="#00746c" font-size="23" font-weight="680" text-anchor="end">1.7994 s</text>
+<rect x="38.00" y="407.00" width="924.00" height="2.00" rx="0" fill="#e6eef3"/>
+<text x="38" y="446" fill="#415c72" font-size="19" font-weight="550" text-anchor="start">같은 시간축의 관측값이며 각 시간을 합산하지 않습니다.</text>
+<text x="962" y="446" fill="#415c72" font-size="18" font-weight="620" text-anchor="end">runs.csv</text>
+</g></svg>

@@ -1,0 +1,15 @@
+{
+  "budget_s": 4,
+  "local_s": [
+    2.262,
+    2.273,
+    2.284
+  ],
+  "delays_s": {
+    "late": 4.0045,
+    "catalog": 4.0046,
+    "shared": 4.0082,
+    "trickle": 4.1503
+  },
+  "retained": 4
+}

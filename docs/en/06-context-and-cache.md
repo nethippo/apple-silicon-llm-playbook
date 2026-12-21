@@ -2,15 +2,15 @@
 
 # 06 · Optimize Long Context and Prefix Reuse
 
-**Try asking two questions about the same report.** If the second answer arrives sooner, did the model write faster, or did it get to skip reading part of the report again?
+**Prefix reuse can reduce the time spent rereading a document.** To distinguish this effect from faster decoding, we held the document prefix constant and changed only the final request.
 
 We set the memory limit for Hot Cache Only to 4 GiB. That doesn’t mean it always uses 4 GiB, or that it’s the best size for your Mac.
 
 ![First and follow-up completion within one configuration](../../assets/en/cache-latency.svg)
 
-## Try it yourself
+## Changing only the final request
 
-1. Use the `follow` recipe in the [case file](../../data/cases.json) with different document numbers. Change one letter in the final question for each document. Ask A then B for the first document, B then A for the second.
+1. Use the `follow` recipe in the [case file](../../data/cases.json) with different document numbers. Change only the item letter in the final instruction. Request A then B for the first document, and B then A for the second.
 2. Check how many tokens the server restored. Both follow-ups reused 4,096 of 5,636 tokens, leaving 1,540 to process. If you don’t have a count, mark it unknown even if the answer felt faster.
 3. Here are the times in seconds from request to completion. We didn’t score answer correctness for this test.
 
@@ -20,9 +20,15 @@ We set the memory limit for Hot Cache Only to 4 GiB. That doesn’t mean it alwa
 | `follow1` | 3.37162 | 1.20998 |
 | Median | **3.375** | **1.208** |
 
-Using unrounded medians, the wait fell by **64.2%**. We used the same cache settings for both requests. That’s why this number can’t tell us how much faster RAM is than SSD.
+Using unrounded medians, the wait fell by **64.2%**. Both requests used the same cache policy. This comparison does not measure the effect of moving from SSD to RAM.
 
-## What if you change the cache policy itself?
+## Repeating the exact same input
+
+![Median time to first token for initial and repeated requests at 72 and 2,205 input tokens](../../assets/en/first-token.svg)
+
+For 3 pairs of identical 2,205-token inputs, median time to first token fell **from 1.2410 s to 0.0735 s**. For 5 pairs of 72-token inputs, it fell **from 0.1730 s to 0.0667 s**. Both groups hit the 192-token cap. First-token latency is not the time to a complete, readable reply.
+
+## Comparing cache policies
 
 For 2 Korean questions that hit the cache in both setups, median completion was 1.815 s with the prior DFlash2 setup and 1.799 s with memory-only caching. Among cache misses, the native median generation rate changed by +2.08% on 5 short cases and −2.56% on 3 longer ones. The direction flipped with input length.
 

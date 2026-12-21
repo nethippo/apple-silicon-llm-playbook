@@ -2,7 +2,7 @@
 
 # 01 · Install the Local LLM Stack on a Mac
 
-**Let’s get your model to say `READY`.** We’ll go straight to LM Studio so you have a working example to compare against when you add Hermes. You won’t need a gateway, a decision model or a cloud account yet.
+Confirm that the model returns `READY` directly through LM Studio before connecting Hermes. This establishes a baseline without a gateway, decision model or cloud account.
 
 ## Start with just one model
 
@@ -19,7 +19,7 @@ lms server status
 
 ## Serve and test
 
-Check the server in the Developer view.[6] Enable authentication in Server Settings and create a token with just the permissions you need.[11] Already running a server? Skip the next command. Otherwise, if the port is free, this starts a server accessible only from your Mac.[12]
+Check the server in the Developer view.[6] Enable authentication in Server Settings and create a token with just the permissions you need.[11] Skip the next command if the server is already running. Otherwise, if the port is free, this starts a server accessible only from your Mac.[12]
 
 ```sh
 lms server start --bind 127.0.0.1 --port 1234
@@ -66,7 +66,7 @@ print("Stop reason:", choice["finish_reason"])
 print("Expected answer:", (choice["message"].get("content") or "").strip() == "READY")
 ```
 
-**Did it work?** The example prints checks rather than the reply. Look for `True` on both the ID and the expected `READY` answer, with `stop` as the finish reason. A 401 points to authentication. An empty list means it’s worth checking what’s loaded. If you see `length`, check the output budget before troubleshooting the connection. Undo only what you changed here and leave shared workers alone.
+**Expected output** The example prints checks rather than the reply. Look for `True` on both the ID and the expected `READY` answer, with `stop` as the finish reason. A 401 points to authentication. An empty list means it’s worth checking what’s loaded. If you see `length`, check the output budget before troubleshooting the connection. Undo only what you changed here and leave shared workers alone.
 
 ## Sources
 

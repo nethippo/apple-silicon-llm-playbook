@@ -2,17 +2,23 @@
 
 # Apple Silicon Local LLM Playbook
 
-You don’t need every model in the diagram to get started. We’ll get one model answering on your Mac, then connect it to Hermes. Already running a model? Pick the problem you’re seeing below.
+This guide covers running a local model on a Mac, connecting it to Hermes, and diagnosing slow responses and Korean language issues. A single chat model is enough to get started.
 
-**What happens when you ask a second question about the same document?** On our Mac, the engine reused 4,096 of 5,636 input tokens. Median completion fell **from 3.375 s to 1.208 s**. That’s just two pairs under one cache policy. [See how we measured it.](docs/en/06-context-and-cache.md)
+## Key findings
 
-## Where would you like to start?
+Changing only the final request let the engine reuse 4,096 of 5,636 input tokens. Across two document pairs, median completion time fell **64.2%, from 3.375 s to 1.208 s**. Both requests in each pair used the same cache policy.
+
+![Completion time for the first and follow-up requests on the same document](assets/en/cache-latency.svg)
+
+[Input length and first token](docs/en/06-context-and-cache.md) · [Visible text and completion](docs/en/04-measure-baseline.md) · [MTP vs. DFlash2](docs/en/05-inference-tuning.md) · [Korean editing latency](docs/en/07-korean-optimization.md)
+
+## Reading paths
 
 - **New installation:** begin with [LM Studio and one model](docs/en/01-install-stack.md). You can leave Telegram for later.
 - **Already running:** distinguish [first token from visible prose](docs/en/04-measure-baseline.md), then [compare decoding strategies](docs/en/05-inference-tuning.md).
 - **Awkward Korean or missing replies:** start with [Korean quality and original-response fallback](docs/en/07-korean-optimization.md).
 
-## Follow a question through the stack
+## Model connections and response paths
 
 [![Shared local routes, a separate model and an optional cloud route](assets/en/local-stack.svg)](assets/en/local-stack.png)
 
@@ -37,7 +43,7 @@ Here’s one setup on a Mac Studio M4 Max with 64 GiB of unified memory. Follow 
 
 ## Verify without a model
 
-Curious about the results before you download a model? Run these commands from the repository root with Python 3.9 or later. They check 71 synthetic observations, the charts and both guides without a network connection or an API key.
+Run these commands from the repository root with Python 3.9 or later. They verify 71 synthetic observations, separate editing measurements, the charts and both language editions without a network connection or API key.
 
 ```sh
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v

@@ -2,7 +2,7 @@
 
 # Glossary
 
-New to a term? Look it up here and head back to the chapter you were reading. Pay particular attention to the first token and the first visible words. Both are measured in seconds, but they mark different moments.
+First token and first visible text are both measured in seconds, but they mark different moments. The definitions below distinguish those timings and the underlying operations.
 
 | Term | Meaning in this guide |
 |---|---|

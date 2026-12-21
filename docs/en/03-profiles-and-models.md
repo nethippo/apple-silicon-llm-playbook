@@ -2,7 +2,7 @@
 
 # 03 · Connect Profiles to Language Models
 
-**Do two profiles need two copies of a model?** Not if you just want separate writing and work conversations. Start with one shared model. Split the connection only when you have a reason to use a different model.
+**Two profiles can share one model instance.** Separate instructions and conversation histories do not require a second copy of the model. Use a separate connection for a different model or server.
 
 ## Share one model across two profiles
 
@@ -26,9 +26,9 @@ hermes -p labwork chat --oneshot -q 'Reply with the single word READY.'
 lms ps --json
 ```
 
-**How can you tell it worked?** Confirm that both requests reached the same answer model ID and no extra instance appeared in the running list.[9] Two identical `READY` replies don’t prove session isolation. Put a fictional marker in just one conversation and inspect the other profile’s fresh session history for it. A profile isn’t a separate operating system account.
+**Verification criteria** Confirm that both requests reached the same answer model ID and no extra instance appeared in the running list.[9] Two identical `READY` replies don’t prove session isolation. Put a fictional marker in just one conversation and inspect the other profile’s fresh session history for it. A profile isn’t a separate operating system account.
 
-## When you want a different model
+## Connecting a separate model
 
 If the same server already has both models loaded, keep the URL and change only the target ID. For a second server, see the [separate example](../../examples/separate-local.example.yaml). This exercise is **optional**.
 
@@ -42,7 +42,7 @@ The `custom` provider and `http://127.0.0.1:1235/v1` are examples. These command
 
 ## If something looks off
 
-- Wrong model? Try a new conversation and check for a session override made with `/model`. Don’t assume the last model loaded wins.
+- If the wrong model responds, start a new conversation and check for a session override made with `/model`. The last model loaded is not necessarily the selected one.
 - For a 401, check the selected profile’s key reference and target server. If the model isn’t loaded, pause and check available memory.
 - For local-only work, avoid automatic cloud fallback. If you want a cloud route, decide what data may leave and what it can cost, then test with synthetic text in a separate profile. To undo the changes, restore only the practice profile’s backup.
 

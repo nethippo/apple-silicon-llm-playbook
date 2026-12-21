@@ -2,11 +2,11 @@
 
 # Data dictionary
 
-Open [runs.csv](../../data/runs.csv) and you’ll find 71 synthetic observations. A case can appear several times, so use `suite + case_id + condition` to find a single row. We’ve left out real conversations, timestamps, session IDs and generated replies.
+[runs.csv](../../data/runs.csv) holds 71 synthetic observations. The combination `suite + case_id + condition` identifies one row. No real conversations, timestamps, session IDs or generated replies are included.
 
 - `decode`: 16 pairs, or 32 rows, comparing built-in `mtp` with external `dflash`. Restoration for MTP is unknown, so those cells are blank. We excluded warmups and a diagnostic that ran only on one side.
 - `control`: 8 `fresh` cache misses on the earlier DFlash2 setup. Compare these with first short and long-input requests in `ram`. Cases with the same name in `decode` use different experiment numbers at the start of the prompt.
-- `ram`: 31 rows after warmup. `first` means first use, `again` an exact repeat and `changed` a different final question. We only timed the `follow` cases.
+- `ram`: 31 rows after warmup. `first` indicates first use, `again` an exact repeat and `changed` a different final request. The `follow` cases measure latency only.
 
 | Field | Meaning |
 |---|---|
@@ -27,7 +27,11 @@ Open [runs.csv](../../data/runs.csv) and you’ll find 71 synthetic observations
 | `native_tps` | Native API rate in tok/s; blank otherwise |
 | `quality_ok` | 1 means a rule-based pass; blank means unscored |
 
-We sent `native` requests to `/api/v1/chat` and the others to `/v1/chat/completions`. The [case file](../../data/cases.json) shows how to build the inputs. `neg` checks wording, `call` checks arguments and `long` checks a retrieved code. They’re not a general language exam. Editing delays and the earlier MoE experiments were separate, so you won’t find them in this CSV.
+We sent `native` requests to `/api/v1/chat` and the others to `/v1/chat/completions`. In the [case file](../../data/cases.json), `neg` checks wording, `call` checks arguments and `long` checks a retrieved code. These tasks do not measure general language ability.
+
+**Replication scope:** The current templates illustrate the tasks using declarative instructions. The recorded measurements have not changed and are not fresh runs of the edited wording. Revision `20ff687` preserves the original prompts.
+
+The [editing observations](../../data/editing.json) are separate. `local_s` records successful local edits, and `delays_s` records elapsed times in isolated delay scenarios, both in seconds. `budget_s` is the shared wait limit. `retained` counts cases where both delivery and storage matched the draft. Do not pool these conditions. The earlier MoE trials are separate observations.
 
 ---
 

@@ -2,7 +2,7 @@
 
 # Sources and scope
 
-Does a menu look different on your Mac? Check the official guides for product settings and the experiment files for the numbers we measured. Here’s where each came from.
+Use the official guides for product settings and the experiment files for results measured on this Mac. The references below distinguish product documentation from local observations.
 
 ## Evidence types
 
@@ -12,9 +12,9 @@ Does a menu look different on your Mac? Check the official guides for product se
 - **API and app**: decisions[8], model catalog[9], download[10].
 - **Access control**: authentication[11], loopback binding[12].
 - **Model cards**: answer weights[13], drafter[14], decision model[15]. Check the terms before downloading. We didn’t use other machines’ model-card numbers as measurements for this Mac, and we don’t redistribute weights or vendor code.
-- **Local observations**: one Mac Studio as of 2026-12-21. See the [synthetic rows](../../data/runs.csv), [recomputed metrics](../../data/summary.json) and [routing diagram](../../assets/en/local-stack.svg). We’ve omitted operational profile names and raw logs. The earlier Swift and editing trials are summarized separately.
+- **Local observations**: one Mac Studio as of 2026-12-21. See the [synthetic rows](../../data/runs.csv), [editing observations](../../data/editing.json), [recomputed metrics](../../data/summary.json) and [routing diagram](../../assets/en/local-stack.svg). Operational profile names and raw logs are excluded. The earlier Swift trials are summarized separately.
 
-## What did we check?
+## Verification scope and limitations
 
 We compared read-only status commands, installed CLI help, official documentation and previous tests. We didn’t reinstall on a fresh Mac or send a message to your bot. This isn’t a replay with every weight revision and launch option pinned. The offline commands check the archived aggregates. Check terms and costs separately for cloud and messaging services.
 

@@ -3,16 +3,110 @@
   "changed": 1.208,
   "decode_change_pct": -3.79,
   "dflash": 146.0,
+  "dflash_faster": 7,
   "dflash_tokens": 2845,
+  "editing": {
+    "budget_s": 4,
+    "delays_s": {
+      "catalog": 4.0046,
+      "late": 4.0045,
+      "shared": 4.0082,
+      "trickle": 4.1503
+    },
+    "local_s": [
+      2.262,
+      2.273,
+      2.284
+    ],
+    "retained": 4
+  },
+  "editing_median_s": 2.273,
   "empty_pairs": 11,
   "first": 3.375,
+  "follow_s": [
+    [
+      3.3787,
+      1.20515
+    ],
+    [
+      3.37162,
+      1.20998
+    ]
+  ],
   "korean_again": 1.799,
   "korean_dflash": 1.815,
+  "korean_pairs": 2,
+  "korean_s": {
+    "again": [
+      0.06354,
+      0.880815,
+      1.79944
+    ],
+    "first": [
+      0.13599,
+      0.953375,
+      1.9065
+    ]
+  },
+  "latency_ms": {
+    "prefix": {
+      "again": 73.48,
+      "first": 1241.04,
+      "pairs": 3,
+      "reduction_pct": 94.1,
+      "tokens": 2205
+    },
+    "short": {
+      "again": 66.71,
+      "first": 173.02,
+      "pairs": 5,
+      "reduction_pct": 61.4,
+      "tokens": 72
+    }
+  },
   "mtp": 151.75,
   "mtp_tokens": 2845,
   "pairs": 2,
   "peak_native": 196.61,
   "prefix_pct": -2.56,
+  "rates": {
+    "dflash": [
+      159.8,
+      168.9,
+      179.0,
+      163.2,
+      160.7,
+      127.1,
+      153.3,
+      133.7,
+      148.1,
+      143.9,
+      136.5,
+      170.1,
+      133.3,
+      126.2,
+      138.0,
+      128.0
+    ],
+    "mtp": [
+      155.7,
+      161.1,
+      169.1,
+      167.5,
+      158.2,
+      131.1,
+      135.5,
+      140.0,
+      153.9,
+      162.0,
+      146.3,
+      153.6,
+      146.0,
+      115.5,
+      149.9,
+      139.6
+    ]
+  },
   "saved_pct": 64.2,
   "short_pct": 2.08
 }

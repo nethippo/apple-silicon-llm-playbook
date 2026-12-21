@@ -6,6 +6,11 @@ import math
 from pathlib import Path
 from statistics import median
 
+if __package__:
+    from .figures import NAMES, chart
+else:
+    from figures import NAMES, chart
+
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('suite case_id condition api temperature input_tokens cached_tokens '
           'output_tokens cap finish first_s visible_s wall_s engine_tps native_tps quality_ok').split()
@@ -97,54 +102,57 @@ def report(rows):
         m['korean_'+c] = round(med(c, KO), 3)
     for names, key in ((SHORT, 'short'), (PREFIX, 'prefix')):
         m[key+'_pct'] = round(100*(med('first', names, 'native_tps')/med('fresh', names, 'native_tps')-1), 2)
+    # Compute medians before rounding. Only compare matched cases within each suite.
+    by_id = {(v['condition'], v['case_id']): v for v in rows}
+    m['dflash_faster'] = sum(float(by_id['dflash', k]['engine_tps']) >
+                              float(by_id['mtp', k]['engine_tps']) for k in BASE)
+    m['rates'] = {c: [float(by_id[c, k]['engine_tps']) for k in BASE]
+                  for c in ('mtp', 'dflash')}
+    m['latency_ms'] = {}
+    for label, keys, length in [('short', SHORT, 72), ('prefix', PREFIX, 2205)]:
+        for c in ('first', 'again'):
+            for v in select(c, keys):
+                require(int(v['input_tokens']) == length and v['finish'] == 'length', 'latency cohort')
+        left, right = (med(c, keys, 'first_s') for c in ('first', 'again'))
+        m['latency_ms'][label] = dict(tokens=length, pairs=len(keys),
+                                      first=round(left*1000, 2), again=round(right*1000, 2),
+                                      reduction_pct=round(100*(1-right/left), 1))
+    m['korean_s'] = {}
+    for c in ('first', 'again'):
+        require(all(v['finish'] == 'stop' and v['visible_s'] for v in select(c, KO)), 'missing prose')
+        m['korean_s'][c] = [round(med(c, KO, k), 6) for k in ('first_s', 'visible_s', 'wall_s')]
+    m['korean_pairs'] = len(KO)
+    require(all(v['input_tokens'] == '5636' and v['visible_s'] for c in ('first', 'changed')
+                for v in select(c, FOLLOW)), 'follow-up cohort')
+    m['follow_s'] = [[float(by_id[c, k]['wall_s']) for c in ('first', 'changed')] for k in FOLLOW]
+    # The separate editor tests are not part of the inference corpus.
+    edits = json.loads((ROOT / 'data/editing.json').read_text(encoding='utf-8'))
+    budget, local, delays = edits['budget_s'], edits['local_s'], edits['delays_s']
+    require(budget == 4 and len(local) == 3 and all(0 < x < budget for x in local), 'edit samples')
+    require(set(delays) == {'late', 'catalog', 'shared', 'trickle'} and
+            all(budget <= x < 4.5 for x in delays.values()) and edits['retained'] == len(delays),
+            'isolated timeout samples')
+    m['editing_median_s'] = median(local)
+    m['editing'] = edits
     return m
-
-
-def chart(m, mode, lang):
-    ko = lang == 'ko'
-    if mode == 'decoding':
-        title = '가속 방식별 생성 속도' if ko else 'Generation by decoding method'
-        sub = '공통 16쌍 · 엔진 중앙값 · 캐시 조건 다름' if ko else '16 pairs · engine medians · unequal cache evidence'
-        bars = [('MTP', m['mtp']), ('DFlash2', m['dflash'])]
-        ceil, fmt = 180, '.2f'
-        note = '11쌍은 본문 없이 상한 종료' if ko else '11 pairs hit the cap without visible text'
-        unit = 'tok/s'
-    else:
-        title = '같은 자료에 새 질문' if ko else 'New question, same document'
-        sub = '두 쌍 · 5,636토큰 입력 · 4,096토큰 재사용' if ko else '2 pairs · 5,636 input tokens · 4,096 reused'
-        bars = [('처음' if ko else 'First', m['first']), ('후속' if ko else 'Follow-up', m['changed'])]
-        ceil, fmt = 4, '.3f'
-        note = '같은 구성 내 완료 시간 중앙값' if ko else 'Median completion within one configuration'
-        unit = 's'
-    lines = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 296" width="860" height="296" role="img">',
-             f'<title>{title}</title>', '<rect width="860" height="296" rx="16" fill="#eff5fa"/>',
-             '<g fill="#102c48" font-family="system-ui, sans-serif" font-weight="600">',
-             f'<text x="32" y="48" font-size="30">{title}</text>',
-             f'<text x="32" y="84" font-size="20">{sub}</text>']
-    for i, (label, value) in enumerate(bars):
-        y, w = 109 + i*58, round(480*value/ceil, 1)
-        color = ('#225597', '#006f66')[i]
-        lines.extend([f'<text x="32" y="{y+28}" font-size="22">{label}</text>',
-                      f'<rect x="176" y="{y}" width="480" height="38" rx="6" fill="#dbe5ee"/>',
-                      f'<rect x="176" y="{y}" width="{w}" height="38" rx="6" fill="{color}"/>',
-                      f'<text x="832" y="{y+28}" text-anchor="end" font-size="23">{value:{fmt}} {unit}</text>'])
-    lines.append(f'<text x="32" y="259" font-size="20">{note}</text></g></svg>')
-    return '\n'.join(lines)+'\n'
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true')
-    mode.add_argument('--render', action='store_true', help='write four chart SVGs')
+    mode.add_argument('--render', action='store_true', help='write all charts in both languages')
     args = parser.parse_args()
     rows = load()
     m = report(rows)
-    print(json.dumps(m, indent=2, sort_keys=True))
+    payload = json.dumps(m, indent=2, sort_keys=True)
+    print(payload)
+    if args.render:
+        (ROOT / 'data/summary.json').write_text(payload+'\n', encoding='utf-8')
     if args.check:
         require(m == json.loads((ROOT / 'data/summary.json').read_text(encoding='utf-8')), 'snapshot drift')
     for lang in ('ko', 'en'):
-        for name in ('decoding', 'cache-latency'):
+        for name in NAMES:
             path = ROOT / 'assets' / lang / (name+'.svg')
             text = chart(m, name, lang)
             if args.render:

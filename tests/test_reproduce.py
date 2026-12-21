@@ -47,3 +47,32 @@ class Snapshot(unittest.TestCase):
     def test_missing_follow_cache(self):
         i = next(i for i, v in enumerate(self.rows) if v['condition'] == 'changed')
         self.bad(i, cached_tokens='')
+
+    def test_latency_groups(self):
+        m = r.report(self.rows)
+        self.assertEqual(m['latency_ms']['short']['first'], 173.02)
+        self.assertEqual(m['latency_ms']['prefix']['again'], 73.48)
+        self.assertEqual(m['latency_ms']['prefix']['reduction_pct'], 94.1)
+        self.assertEqual(m['korean_s']['again'], [0.06354, 0.880815, 1.79944])
+        self.assertEqual(m['dflash_faster'], 7)
+        self.assertEqual(m['editing_median_s'], 2.273)
+
+    def test_missing_visible_prose(self):
+        i = next(i for i, x in enumerate(self.rows)
+                 if x['case_id'] == 'korean0' and x['condition'] == 'again')
+        self.bad(i, visible_s='')
+
+    def test_mislabelled_input(self):
+        i = next(i for i, x in enumerate(self.rows) if x['case_id'] == 'short0' and x['condition'] == 'first')
+        self.bad(i, input_tokens='100')
+
+    def test_chart_values_follow_rows(self):
+        m = r.report(self.rows)
+        self.assertEqual(m, r.report(self.rows[::-1]))
+        self.assertIn('0.8808', r.chart(m, 'visible-text', 'ko'))
+        self.assertIn('94.1%', r.chart(m, 'first-token', 'en'))
+        for x in self.rows:
+            if x['case_id'] == 'prefix0' and x['condition'] == 'first':
+                x['first_s'] = '1.20000'
+        self.assertNotEqual(r.chart(m, 'first-token', 'ko'),
+                            r.chart(r.report(self.rows), 'first-token', 'ko'))
