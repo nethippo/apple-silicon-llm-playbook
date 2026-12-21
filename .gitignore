@@ -1,0 +1,21 @@
+# Keep machine state and local runs out of the publication tree.
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.jsonl
+*.sqlite*
+*.db*
+*.zip
+.DS_Store
+.hermes/
+.lmstudio
+private*/
+*.pem
+*.key
+*.gguf
+*.safetensors
+*.bak
+*.local.*
+config.yaml
